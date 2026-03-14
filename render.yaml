@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: robloxtrader-license-server
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: ADMIN_SECRET
+        sync: false
+      - key: SIGNING_SECRET
+        sync: false
+      - key: APP_VERSION_LATEST
+        value: 1.0.0
+      - key: APP_VERSION_MIN
+        value: 1.0.0
+      - key: APP_DOWNLOAD_URL
+        sync: false
+      - key: APP_SHA256
+        sync: false
+      - key: APP_RELEASE_NOTES
+        value: Initial release
+      - key: APP_FORCE_UPDATE
+        value: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 465
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: LICENSE_SERVER_URL
+        sync: false
